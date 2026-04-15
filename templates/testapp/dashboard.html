@@ -1,0 +1,43 @@
+{% extends 'testapp/base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card border-primary shadow">
+            <div class="card-header bg-primary text-white">
+                <h5>Recent Workouts</h5>
+            </div>
+            <div class="card-body">
+                {% for workout in workouts %}
+                <div class="d-flex justify-content-between p-2 border-bottom">
+                    <strong>{{ workout.name }}</strong>
+                    <span>{{ workout.sets }}x{{ workout.reps }}</span>
+                </div>
+                {% empty %}
+                <p class="text-muted">No workouts. Add one!</p>
+                {% endfor %}
+            </div>
+            <a href="{% url 'workout_list' %}" class="btn btn-outline-primary w-100">All Workouts</a>
+        </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+        <div class="card border-success shadow">
+            <div class="card-header bg-success text-white">
+                <h5>Recent Meals</h5>
+            </div>
+            <div class="card-body">
+                {% for meal in meals %}
+                <div class="d-flex justify-content-between p-2 border-bottom">
+                    <strong>{{ meal.calories }} cal</strong>
+                    <span>{{ meal.date }}</span>
+                </div>
+                {% empty %}
+                <p class="text-muted">No meals. Log one!</p>
+                {% endfor %}
+            </div>
+            <a href="{% url 'meal_list' %}" class="btn btn-outline-success w-100">All Meals</a>
+        </div>
+    </div>
+</div>
+<a href="{% url 'add_workout' %}" class="btn btn-success me-2">+ Workout</a>
+<a href="{% url 'add_meal' %}" class="btn btn-info">+ Meal</a>
+{% endblock %}

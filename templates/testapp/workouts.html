@@ -1,0 +1,77 @@
+{% extends 'testapp/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold">Workout Tracker</h2>
+        <a href="{% url 'add_workout' %}" class="btn btn-success">
+            + Add Workout
+        </a>
+    </div>
+
+    <!-- Card -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Exercise</th>
+                            <th>Sets x Reps</th>
+                            <th>Date</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for workout in workouts %}
+                        <tr>
+                            <td class="fw-semibold">
+                                {{ workout.name }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-primary">
+                                    {{ workout.sets }} x {{ workout.reps }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ workout.date }}
+                            </td>
+
+                            <td class="text-end">
+
+                                <a href="{% url 'edit_workout' workout.pk %}"
+                                   class="btn btn-sm btn-outline-primary me-2">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'delete_workout' workout.pk %}"
+                                   class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </a>
+
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">
+                                No workouts added yet
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

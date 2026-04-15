@@ -1,0 +1,31 @@
+{% extends 'testapp/base.html' %}
+{% block content %}
+<h2>Meals <a href="{% url 'add_meal' %}" class="btn btn-success btn-sm">+ Add</a></h2>
+<div class="table-responsive">
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Calories</th>
+            <th>Date</th>
+            <th>Macros</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for meal in meals %}
+        <tr>
+            <td>{{ meal.calories }}</td>
+            <td>{{ meal.date }}</td>
+            <td>{{ meal.macros }}</td>
+            <td>
+                <a href="{% url 'edit_meal' meal.pk %}" class="btn btn-sm btn-outline-success">Edit</a>
+                <a href="{% url 'delete_meal' meal.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-center text-muted">No meals</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
